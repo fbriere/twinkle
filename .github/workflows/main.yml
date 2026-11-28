@@ -40,10 +40,11 @@ jobs:
   build:
     # Job name, including description and compiler if applicable
     name: >
-      ${{ format('Build {0} {1}',
+      ${{ format('Build {0} {1} {2}',
         ((matrix.descr && format('({0})', matrix.descr)) || ''),
         ((matrix.gcc && format('[GCC {0}]', matrix.gcc)) ||
-          (matrix.clang && format('[Clang {0}]', matrix.clang)) || '')
+          (matrix.clang && format('[Clang {0}]', matrix.clang)) || ''),
+        ((matrix.os && format('[{0}]', matrix.os)) || '')
       ) }}
     # '  # Patch around Vim syntax bug
 
